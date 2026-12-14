@@ -8,6 +8,16 @@ Indigo64 combines images of a fixed scene to reveal what stays. It can help remo
 
 ![Indigo64 image stacking workspace showing a before-and-after traffic scene and image upload controls](docs/indigo64-workspace.png)
 
+## Engineering highlights
+
+- **React browser application** backed by a reusable [image-processing library](https://github.com/Rod-Vadar/mode-stack-processing).
+- **GPU compute:** WebGPU processing with a CPU fallback; explicit processor selection for troubleshooting.
+- **Memory-conscious design:** temporary browser storage and horizontal strip processing for larger image sequences.
+- **User experience:** before/after comparison, progress reporting, cancellation and PNG export.
+- **Algorithm:** exact whole-RGB temporal mode with deterministic tie handling.
+
+The underlying library includes JavaScript/WGSL and native C++20 implementations. This application uses the browser implementation, not the native C++ library.
+
 ## How it works
 
 For each pixel position, Indigo64 looks through the sequence and chooses the most frequently occurring **whole RGB colour**. This is called the *mode*. For example, if a stationary background is visible at a pixel in most frames, its colour can win over a passing object.
